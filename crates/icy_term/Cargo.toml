@@ -7,8 +7,16 @@ license.workspace = true
 description = "A terminal program supporting CP437, PetScii and ViewData"
 repository = "https://github.com/mkrueger/icy_tools"
 
+[features]
+default = ["reticulum"]
+# Reticulum remote shell (rnsh) transport. Not supported on wasm32; build the
+# wasm target with --no-default-features (or omit "reticulum").
+reticulum = ["dep:rns-runtime", "dep:rns-identity"]
+
 [dependencies]
 icy_net = { workspace = true }
+rns-runtime = { workspace = true, optional = true }
+rns-identity = { workspace = true, optional = true }
 icy_engine = { workspace = true }
 icy_engine_scripting = { workspace = true }
 icy_parser_core = { workspace = true }
