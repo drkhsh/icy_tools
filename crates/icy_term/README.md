@@ -10,6 +10,7 @@ Visit [Telnet BBS Guide](https://www.telnetbbsguide.com/) to explore active BBSe
 
 - **Protocols**: Telnet, SSH, RLogin, Raw TCP, WebSocket (including secure)
 - **Reticulum (rnsh)**: Dial BBSes exposed over the Reticulum mesh via an `rnsh` listener
+- **Proxy (Tor / I2P)**: Per-connection SOCKS5 proxy with remote DNS, so `.onion` / `.i2p` BBSes work
 - **Modems** still supported :).
 - **Baud emulation**: Authentic modem speeds for nostalgia
 
@@ -31,6 +32,16 @@ network behind an `rnsh` remote-shell listener (e.g. `rnsh-rs -l -- <bbs>`).
   [rsReticulum](https://github.com/ratspeak/rsReticulum) library and is gated
   behind the `reticulum` cargo feature (enabled by default; not available on the
   wasm target — build it with `--no-default-features`).
+
+#### Proxy / Tor / I2P
+
+Each entry in the dialing directory can route its connection through a SOCKS5
+proxy (Telnet, Raw, RLogin and SSH). The target hostname is resolved by the
+proxy (remote DNS), which is what makes `.onion` and `.i2p` addresses reachable.
+
+- Pick a proxy in the entry's options: **Tor** (`127.0.0.1:9050`),
+  **I2P** (`127.0.0.1:4447`), or **Custom SOCKS5** (host/port + optional auth).
+- WebSocket is not proxied yet.
 
 ### 🖥️ Terminal Emulations
 

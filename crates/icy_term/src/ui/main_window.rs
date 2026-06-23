@@ -261,6 +261,7 @@ impl MainWindow {
                     password: if address.password.is_empty() { None } else { Some(address.password.clone()) },
 
                     proxy_command: None, // fill from settings if needed
+                    proxy: address.proxy.clone(),
                     modem,
                     ansi_music: address.ansi_music,
                     screen_mode,
